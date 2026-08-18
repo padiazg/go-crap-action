@@ -1,0 +1,21 @@
+name: go-crap
+description: Calculate CRAP scores for Go projects using the published Docker image
+author: padiazg
+branding:
+  icon: activity
+  color: red
+inputs:
+  args:
+    description: go-crap CLI arguments (e.g. "scan --fail-above --threshold 30")
+    required: false
+    default: scan
+  image-tag:
+    description: go-crap Docker image tag
+    required: false
+    default: v0.5.1
+runs:
+  using: composite
+  steps:
+    - name: Run go-crap
+      shell: bash
+      run: docker run --rm -v "$GITHUB_WORKSPACE:/code" "ghcr.io/padiazg/go-crap:${{ inputs.image-tag }}" ${{ inputs.args }}
